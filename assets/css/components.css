@@ -477,3 +477,13 @@ html.rz-paused .rz-ai-halo::before, html.rz-paused .rz-ai-bar span, html.rz-paus
     outline-offset: 3px;
     border-radius: 10px;
 }
+
+/* File uploader: Streamlit shows an upload error only as a hover tooltip on a red (!) icon,
+   which phones can't hover. Show the message under the file name on every screen instead. */
+.stMain [data-testid="stFileChip"] { flex-wrap: wrap; }
+.stMain [data-testid="stFileChip"] span[role="alert"] {
+  position: static !important; width: 100% !important; height: auto !important;
+  clip: auto !important; clip-path: none !important; overflow: visible !important;
+  white-space: normal !important; margin: 4px 0 0 !important; padding: 0 !important;
+  order: 10; color: #FCA5A5; font-size: .8rem; line-height: 1.35;
+}

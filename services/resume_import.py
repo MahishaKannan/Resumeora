@@ -41,13 +41,49 @@ class ResumeImportError(Exception):
 # ---------- Reading the file ----------
 
 def detect_type(name: str, data: bytes) -> str:
-    if data[:5] == b"%PDF-":
+    """Decide the file type from its CONTENTS, not its name.
+
+    Phones (especially Android) do not always pass on the real file name or
+    type: a picked file can arrive as "msf:1000012345" or as a generic
+    "application/octet-stream". So the bytes decide, and the name is only a hint.
+    """
+    head = data[:1024]
+    if b"%PDF-" in head:  # the PDF standard allows a few bytes before the header
         return "pdf"
     if data[:4] == b"PK\x03\x04":
-        return "docx"
-    if name.lower().endswith(".txt"):
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                names = archive.namelist()
+        except zipfile.BadZipFile:
+            return "docx"  # a damaged Word file: _docx_text() gives the usual "couldn't be read" message
+        if "word/document.xml" in names:
+            return "docx"
+        raise ResumeImportError("This is a ZIP file, not a Word (.docx) resume. Please upload a PDF, "
+                                "Word (.docx) or text (.txt) file.")
+    if data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+        raise ResumeImportError("Old Word (.doc) files can't be read. In Word or Google Docs, save the resume "
+                                "as PDF or .docx and upload that file.")
+    if data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[8:12] == b"WEBP":
+        raise ResumeImportError("This is a photo or image, so the text can't be read. Please upload your "
+                                "resume as a PDF, Word (.docx) or text (.txt) file.")
+    if _looks_like_text(data) or name.lower().endswith(".txt"):
         return "txt"
     raise ResumeImportError("Please upload a PDF, Word (.docx) or text (.txt) file.")
+
+
+def _looks_like_text(data: bytes) -> bool:
+    """Plain UTF-8 text with no binary bytes (used when the name has no extension)."""
+    if b"\x00" in data[:4096]:
+        return False
+    try:
+        data[:4096].decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # The 4 KB cut may split a character: check the full file instead.
+        try:
+            data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return False
+    return True
 
 
 def _pdf_text(data: bytes) -> str:

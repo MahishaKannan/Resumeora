@@ -56,13 +56,11 @@ def _on_upload(load_into_form) -> None:
     _message("ok", "Your saved details were loaded into the form.", notes)
 
 
-def _on_import(load_into_form) -> None:
-    uploaded = st.session_state.get("import_resume_file")
-    if uploaded is None:
-        return
+def _read_resume(load_into_form, name: str, data: bytes, how: str) -> None:
+    """Shared by file import and pasted text: check, read (rules or Gemini), fill the form."""
     use_ai = st.session_state.get("import_with_ai", False) and ai_service.is_configured()
     try:
-        text = extract_text(uploaded.name, uploaded.getvalue())
+        text = extract_text(name, data)
         notes = []
         if use_ai:
             try:
@@ -76,9 +74,27 @@ def _on_import(load_into_form) -> None:
         _message("error", str(error))
         return
     load_into_form(profile)
-    activity.log("📥", "Imported details from a resume file")
+    activity.log("📥", f"Imported details from {how}")
     _message("ok", "Your resume was imported into the form below. Check every tab, then click "
                    "Save My Details.", notes)
+
+
+def _on_import(load_into_form) -> None:
+    uploaded = st.session_state.get("import_resume_file")
+    if uploaded is None:
+        return
+    # The file type is checked from its contents (see resume_import.detect_type),
+    # because phones don't always pass on the real file name or type.
+    _read_resume(load_into_form, uploaded.name or "", uploaded.getvalue(), "a resume file")
+
+
+def _on_paste(load_into_form) -> None:
+    """Works on every device: no file transfer is involved, so it can't hit phone upload problems."""
+    text = str(st.session_state.get("import_resume_text", "")).strip()
+    if not text:
+        _message("error", "Paste your resume text into the box first.")
+        return
+    _read_resume(load_into_form, "pasted.txt", text.encode("utf-8"), "pasted resume text")
 
 
 def _on_sample(load_into_form) -> None:
@@ -151,7 +167,9 @@ def render_toolbar(load_into_form) -> None:
                           on_click=_on_sample, args=(load_into_form,),
                           help="Fills the form with a fictional person so you can explore every feature.")
             with col2:
-                st.file_uploader("Upload My Data (.json)", type=["json"], key="upload_my_data",
+                # No browser-side type filter: phones may hide the ".json" name. import_all()
+                # checks the contents and refuses anything that isn't a Resumeora data file.
+                st.file_uploader("Upload My Data (.json)", key="upload_my_data",
                                  on_change=_on_upload, args=(load_into_form,),
                                  help="A file made earlier with Download My Data.")
         with tab_import:
@@ -160,8 +178,19 @@ def render_toolbar(load_into_form) -> None:
             if ai_service.is_configured():
                 st.checkbox("Read it with Gemini (more accurate for unusual layouts)", key="import_with_ai",
                             help="Gemini copies details into the boxes. Anything not found in your file is dropped.")
-            st.file_uploader("Import an existing resume", type=["pdf", "docx", "txt"], key="import_resume_file",
-                             on_change=_on_import, args=(load_into_form,))
+            # No browser-side type filter (type=None): on Android the browser check rejected
+            # files before Python saw them. The contents are checked after upload instead.
+            st.file_uploader("Import an existing resume (PDF, Word or text)", key="import_resume_file",
+                             on_change=_on_import, args=(load_into_form,),
+                             help="Choose the file from Files, Downloads or Drive. Its type is checked "
+                                  "from its contents, so it works even when a phone hides the file name.")
+            st.caption("📱 On a phone: if a red (!) appears on the file, tap ✕ and choose it again, "
+                       "or paste the text below.")
+            with st.expander("📋 No file? Paste your resume text instead"):
+                st.text_area("Resume text", key="import_resume_text", height=180, max_chars=40_000,
+                             placeholder="Open your resume, select all the text, copy it and paste it here.")
+                st.button("📥 Import pasted text", key="import_pasted_text", width="stretch",
+                          on_click=_on_paste, args=(load_into_form,))
         with tab_profiles:
             profiles = app_state.saved_profiles()
             col1, col2 = st.columns(2, vertical_alignment="bottom")

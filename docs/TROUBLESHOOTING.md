@@ -27,6 +27,7 @@ I still use `.streamlit/secrets.toml`: that keeps working. Moving to `.env` is r
 | Problem | Fix |
 |---|---|
 | Resume import: "doesn't look like a resume" / "not a real PDF" | Use a text-based PDF, a .docx or a .txt file under 2 MB. Scanned images and password-protected PDFs can't be read |
+| Phone: a red (!) on the uploaded resume | The reason now shows in red under the file name. Tap ✕ and choose the file again (pick it from Files or Downloads), or use "Paste your resume text instead". The file type is checked from its contents, so names like `msf:1000012345` are fine |
 | Upload My Data refused | Only files made by Download My Data (up to 1 MB) are accepted. Files with unsafe links are refused so nothing is changed |
 | Word file looks slightly different from the preview | Word draws fonts its own way. The content, order, colours and links are the same |
 | One-page fit still gives 2 pages | Text is reduced to 80% at most so it stays readable. Shorten long descriptions |
