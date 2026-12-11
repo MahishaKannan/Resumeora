@@ -1,0 +1,52 @@
+/* =========================================================
+   DESIGN TOKENS: the Midnight Violet palette in one place.
+   Change a colour here and it updates everywhere.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Backgrounds */
+    --rz-midnight: #0B0616;
+    --rz-midnight-2: #140A26;
+    --rz-midnight-3: #1C1033;
+
+    /* Accents */
+    --rz-violet: #8B5CF6;
+    --rz-violet-bright: #A78BFA;
+    --rz-lavender: #C4B5FD;
+    --rz-pink: #F0ABFC;
+    --rz-rose: #F472B6;
+
+    /* Text */
+    --rz-ivory: #F5F0FF;
+    --rz-text-soft: #CFC4EA;
+    --rz-text-muted: #9C8FBF;
+
+    /* Glass surfaces */
+    --rz-glass: rgba(139, 92, 246, 0.10);
+    --rz-glass-strong: rgba(139, 92, 246, 0.16);
+    --rz-glass-border: rgba(196, 181, 253, 0.22);
+    --rz-input-bg: rgba(20, 10, 38, 0.72);
+
+    /* Gradients */
+    --rz-grad-brand: linear-gradient(120deg, #C4B5FD 0%, #F0ABFC 45%, #A78BFA 100%);
+    --rz-grad-button: linear-gradient(120deg, #7C3AED 0%, #A855F7 50%, #EC4899 100%);
+    --rz-grad-border: linear-gradient(135deg, rgba(196,181,253,0.55), rgba(240,171,252,0.25), rgba(139,92,246,0.45));
+
+    /* Shape and depth */
+    --rz-radius-sm: 12px;
+    --rz-radius: 20px;
+    --rz-radius-lg: 28px;
+    --rz-shadow: 0 10px 40px rgba(10, 4, 25, 0.55);
+    --rz-glow: 0 0 0 1px rgba(196,181,253,0.35), 0 12px 40px rgba(139, 92, 246, 0.35);
+
+    /* Type */
+    --rz-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --rz-font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* Motion */
+    --rz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --rz-fast: 180ms;
+    --rz-med: 320ms;
+}

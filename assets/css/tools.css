@@ -1,0 +1,159 @@
+/* =========================================================
+   DASHBOARD AND TOOL PAGES (client upgrade)
+   Same Midnight Violet tokens as the rest of the app.
+   ========================================================= */
+
+/* ---------- Sidebar group labels ---------- */
+[data-testid="stSidebar"] [role="radiogroup"] > div { position: relative; }
+[data-testid="stSidebar"] [role="radiogroup"] > div::before {
+    position: absolute; top: 2px; left: 10px; font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--rz-text-muted); pointer-events: none;
+}
+
+/* ---------- Profile strength and live preview ---------- */
+.rz-strength { margin: 6px 0 10px; padding: 14px 18px; border-radius: 16px;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--rz-glass-border); }
+.rz-strength-top { display: flex; justify-content: space-between; color: var(--rz-ivory); margin-bottom: 8px; }
+.rz-meter { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.rz-meter span { display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--rz-violet, #8B5CF6), var(--rz-pink, #F0ABFC)); transition: width .5s ease; }
+.st-key-rz_live_preview { position: sticky; top: 64px; }
+.rz-live-title { font-family: "Fraunces", serif; font-size: 1.2rem; color: var(--rz-ivory); }
+.rz-live-text { color: var(--rz-text-muted); font-size: .85rem; margin-bottom: 8px; }
+.rz-live-scroll { max-height: 78vh; overflow: auto; border-radius: 10px; }
+.rz-live-scroll .rz-preview-wrap { margin: 0; }
+.rz-live-scroll .resume-preview.rv { padding: 26px 24px; font-size: 12.5px; }
+.st-key-rz_profile_form { padding: 18px 20px 22px; border-radius: 22px;
+    background: rgba(11, 6, 22, .72); border: 1px solid var(--rz-glass-border); backdrop-filter: blur(6px); }
+
+/* ---------- Keyword chips and highlights ---------- */
+.rz-kw { display: inline-block; margin: 3px 6px 3px 0; padding: 3px 11px; border-radius: 999px; font-size: .84rem;
+    border: 1px solid transparent; }
+.rz-kw-ok { background: rgba(52, 211, 153, .16); color: #A7F3D0; border-color: rgba(52, 211, 153, .45); }
+.rz-kw-mid { background: rgba(251, 191, 36, .14); color: #FDE68A; border-color: rgba(251, 191, 36, .45); }
+.rz-kw-miss { background: rgba(248, 113, 113, .14); color: #FECACA; border-color: rgba(248, 113, 113, .45); }
+.rz-kw-plain { background: rgba(255, 255, 255, .06); color: var(--rz-text-soft); border-color: var(--rz-glass-border); }
+.rz-kw-new { background: rgba(139, 92, 246, .18); color: #DDD6FE; border-color: rgba(167, 139, 250, .5);
+    border-style: dashed; }
+.rz-kw-box { padding: 12px 16px; margin: 8px 0 12px; border-radius: 14px; color: var(--rz-text-soft);
+    background: rgba(255, 255, 255, .03); border: 1px solid var(--rz-glass-border); }
+.rz-highlight { padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, .04);
+    color: var(--rz-text-soft); line-height: 1.7; max-height: 360px; overflow: auto; }
+mark.rz-kw-hit { background: rgba(52, 211, 153, .3); color: #ECFDF5; border-radius: 4px; padding: 0 2px; }
+mark.rz-kw-part { background: rgba(251, 191, 36, .3); color: #FFFBEB; border-radius: 4px; padding: 0 2px; }
+.rz-prio { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--rz-pink, #F0ABFC); margin-right: 6px; }
+
+/* ---------- Score ring and stat tiles ---------- */
+.rz-score { display: flex; gap: 16px; align-items: center; margin: 10px 0 14px; }
+.rz-ring { --p: 0; --c: #8B5CF6; width: 86px; height: 86px; border-radius: 50%; flex: none; display: grid;
+    place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, .08) 0); }
+.rz-ring span { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+    background: #120A22; color: var(--rz-ivory); font-size: 1.5rem; font-weight: 700; }
+.rz-score-label { color: var(--rz-ivory); font-weight: 700; font-size: 1.05rem; }
+.rz-score-note { color: var(--rz-text-muted); font-size: .85rem; max-width: 520px; }
+.rz-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.rz-tile { padding: 14px; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--rz-glass-border); }
+.rz-tile-icon { font-size: 1.3rem; }
+.rz-tile-value { font-size: 1.6rem; font-weight: 700; color: var(--rz-ivory); }
+.rz-tile-label { font-size: .8rem; color: var(--rz-text-muted); }
+
+/* ---------- Tables (ATS checks) ---------- */
+.rz-table { width: 100%; border-collapse: collapse; margin: 6px 0 16px; font-size: .9rem; }
+.rz-table th { text-align: left; color: var(--rz-lavender); font-size: .78rem; text-transform: uppercase;
+    letter-spacing: .08em; padding: 8px; border-bottom: 1px solid var(--rz-glass-border); }
+.rz-table td { padding: 9px 8px; color: var(--rz-text-soft); border-bottom: 1px solid rgba(255, 255, 255, .06);
+    vertical-align: top; }
+.rz-table td strong { color: var(--rz-ivory); }
+
+/* ---------- Dashboard ---------- */
+.rz-steps-track { list-style: none; padding: 0; margin: 4px 0 14px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.rz-steps-track li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px;
+    color: var(--rz-text-soft); background: rgba(255, 255, 255, .04); border: 1px solid var(--rz-glass-border); }
+.rz-steps-track li span { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: .85rem; background: rgba(255, 255, 255, .08); color: var(--rz-ivory); }
+.rz-steps-track li.rz-step-done { color: var(--rz-ivory); border-color: rgba(52, 211, 153, .45); }
+.rz-steps-track li.rz-step-done span { background: #34D399; color: #052E1F; }
+.rz-activity { display: flex; gap: 10px; align-items: center; padding: 8px 4px; color: var(--rz-text-soft);
+    border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.rz-activity em { margin-left: auto; color: var(--rz-text-muted); font-style: normal; font-size: .82rem; }
+
+/* ---------- Resume Checker ---------- */
+.rz-bullet { display: flex; gap: 14px; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--rz-glass-border); }
+.rz-bullet-grade { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center;
+    font-size: 1.3rem; font-weight: 800; color: #0B0616; background: #A78BFA; }
+.rz-grade-A .rz-bullet-grade { background: #34D399; }
+.rz-grade-B .rz-bullet-grade { background: #A3E635; }
+.rz-grade-C .rz-bullet-grade { background: #FBBF24; }
+.rz-grade-D .rz-bullet-grade { background: #FB923C; }
+.rz-grade-F .rz-bullet-grade { background: #F87171; }
+.rz-bullet-where { font-size: .78rem; color: var(--rz-text-muted); }
+.rz-bullet-text { color: var(--rz-ivory); margin: 2px 0 4px; }
+.rz-bullet ul { margin: 0; padding-left: 18px; font-size: .86rem; color: var(--rz-text-soft); }
+.rz-bullet ul.rz-bullet-tips { color: #DDD6FE; }
+
+/* ---------- Job Tracker ---------- */
+.rz-col-head { font-weight: 700; color: var(--rz-ivory); padding: 8px 10px; margin-bottom: 8px; border-radius: 12px;
+    background: rgba(139, 92, 246, .14); display: flex; justify-content: space-between; }
+.rz-col-head span { color: var(--rz-text-muted); }
+.rz-job-role { color: var(--rz-ivory); font-weight: 700; line-height: 1.3; }
+.rz-job-company { color: var(--rz-lavender); font-size: .9rem; }
+.rz-job-meta { color: var(--rz-text-muted); font-size: .78rem; margin-bottom: 6px; }
+
+/* ---------- Calendar ---------- */
+.rz-cal-title { text-align: center; font-family: "Fraunces", serif; font-size: 1.4rem; color: var(--rz-ivory); }
+.rz-cal-wrap { overflow-x: auto; margin-bottom: 16px; }
+.rz-cal { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.rz-cal th { color: var(--rz-text-muted); font-size: .78rem; font-weight: 600; padding: 4px; }
+.rz-cal-day { vertical-align: top; height: 88px; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .06); }
+.rz-cal-day.rz-today { border-color: var(--rz-pink, #F0ABFC); box-shadow: 0 0 0 1px var(--rz-pink, #F0ABFC) inset; }
+.rz-cal-num { color: var(--rz-text-soft); font-size: .8rem; font-weight: 700; }
+.rz-cal-ev { font-size: .72rem; line-height: 1.25; margin-top: 3px; padding: 2px 5px; border-radius: 6px;
+    color: #F5F0FF; background: rgba(139, 92, 246, .35); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rz-ev-interview { background: rgba(240, 171, 252, .3); }
+.rz-ev-application { background: rgba(251, 191, 36, .3); }
+.rz-ev-follow-up { background: rgba(56, 189, 248, .3); }
+.rz-cal-more { font-size: .7rem; color: var(--rz-text-muted); }
+
+/* ---------- Version History diff ---------- */
+.rz-diff { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; border-radius: 12px;
+    padding: 10px 12px; background: rgba(0, 0, 0, .3); max-height: 420px; overflow: auto; }
+.rz-diff-add { color: #A7F3D0; background: rgba(52, 211, 153, .08); padding: 1px 6px; }
+.rz-diff-del { color: #FECACA; background: rgba(248, 113, 113, .08); padding: 1px 6px; text-decoration: line-through; }
+
+/* ---------- Interview Coach ---------- */
+.rz-question { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.rz-q-type { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 3px 10px;
+    border-radius: 999px; background: rgba(240, 171, 252, .16); color: #FBCFE8; }
+.rz-q-num { color: var(--rz-text-muted); font-size: .85rem; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+    .st-key-rz_live_preview { position: static; }
+    .rz-score { flex-direction: column; align-items: flex-start; }
+    .rz-table { font-size: .82rem; }
+    .rz-table td:nth-child(4), .rz-table th:nth-child(4) { display: none; }
+    .st-key-rz_profile_form { padding: 12px 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .rz-meter span { transition: none; } }
+
+/* Popover buttons (Job Tracker "Actions") use the Midnight Violet style, not Streamlit's black default. */
+.stMain [data-testid="stPopover"] button {
+  background: rgba(139, 92, 246, 0.18); color: #F3E8FF;
+  border: 1px solid rgba(196, 181, 253, 0.35); border-radius: 10px;
+}
+.stMain [data-testid="stPopover"] button:hover { background: rgba(139, 92, 246, 0.32); border-color: #C4B5FD; }
+
+/* Phones: the whole month fits the screen (7 narrow columns, events shown as small markers). */
+@media (max-width: 640px) {
+  .rz-cal { min-width: 0; border-spacing: 2px; }
+  .rz-cal th { font-size: .66rem; padding: 2px 0; }
+  .rz-cal-day { height: 48px; padding: 3px; border-radius: 7px; }
+  .rz-cal-num { font-size: .7rem; }
+  .rz-cal-ev { font-size: 0; padding: 0; height: 6px; margin-top: 3px; border-radius: 3px; overflow: hidden; }
+  .rz-cal-more { font-size: .6rem; }
+}

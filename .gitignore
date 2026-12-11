@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets (API keys) - never upload these
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/
+
+# Generated files
+*.log
+# Virtual environments
+.venv/
+venv/
+env/

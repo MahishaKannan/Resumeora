@@ -1,0 +1,18 @@
+# Streamlit theme settings for the Midnight Violet design.
+# base = "dark" makes Streamlit's own widgets (menus, alerts, dialogs)
+# match the dark background. Our CSS in assets/css adds the rest.
+[theme]
+base = "dark"
+primaryColor = "#A78BFA"
+backgroundColor = "#0B0616"
+secondaryBackgroundColor = "#1C1033"
+textColor = "#F5F0FF"
+
+[server]
+# Largest file a user can upload, in MB. Resume imports are limited to 2 MB and
+# data files to 1 MB by the app's own checks; Streamlit refuses anything larger first.
+maxUploadSize = 2
+
+[client]
+# Hide developer-only toolbar items such as "Deploy".
+toolbarMode = "minimal"

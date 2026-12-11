@@ -1,0 +1,73 @@
+/* =========================================================
+   COVER LETTER AND ABOUT PAGES (Phase 7)
+   ========================================================= */
+
+/* ---------- Cover Letter ---------- */
+.rz-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 6px 0 16px; }
+.rz-tip h3 { font-size: 1.05rem; }
+.rz-ai-future {
+    color: var(--rz-text-soft); font-size: .93rem; margin: 0 0 18px; padding: 12px 16px;
+    border-radius: 14px; background: rgba(139, 92, 246, .08); border: 1px dashed var(--rz-glass-border);
+}
+.rz-ai-future .rz-soon-tag { margin-right: 6px; }
+.rz-form-step {
+    font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--rz-lavender); margin: 14px 0 4px;
+}
+.rz-letter-empty {
+    color: var(--rz-text-muted); text-align: center; padding: 26px; margin-top: 14px;
+    border: 1px dashed var(--rz-glass-border); border-radius: 16px;
+}
+.rz-letter {
+    background: #FFFFFF; color: #1F1A2E; max-width: 820px; margin: 8px auto 20px; padding: 52px 58px;
+    border-radius: 6px; box-shadow: 0 24px 60px rgba(8, 3, 20, .55), 0 0 0 1px rgba(196, 181, 253, .18);
+    font-size: 15px; line-height: 1.65;
+}
+.rz-letter, .rz-letter p, .rz-letter div, .rz-letter strong { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important; }
+.rz-letter p { color: #1F1A2E !important; margin: 0 0 12px; font-size: 15px; }
+.rz-letter .rz-letter-name { font-family: "Fraunces", Georgia, serif !important; }
+.rz-letter-name { font-family: "Fraunces", Georgia, serif; font-size: 30px; font-weight: 600; color: #2E1065; }
+.rz-letter-contact { color: #5B5670; font-size: 13px; }
+.rz-letter-rule { height: 2px; margin: 14px 0 18px; background: linear-gradient(90deg, #7C3AED, #DB2777); border-radius: 2px; }
+.rz-letter-date { margin-bottom: 12px; }
+.rz-letter-to { margin-bottom: 14px; }
+.rz-letter-subject { font-weight: 700; }
+
+/* ---------- About ---------- */
+.rz-about-hero {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+    padding: 30px 32px; margin: 6px 0 22px; border-radius: 24px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, .18), rgba(240, 171, 252, .07));
+    border: 1px solid var(--rz-glass-border);
+}
+.rz-about-hero h2 { font-family: "Fraunces", serif; color: var(--rz-ivory); font-size: 1.9rem; margin: 0 0 8px; }
+.rz-about-hero p { color: var(--rz-text-soft); font-size: 1rem; margin: 0 0 8px; }
+.rz-about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.rz-stat { padding: 16px; border-radius: 16px; background: rgba(11, 6, 22, .45); border: 1px solid var(--rz-glass-border); text-align: center; }
+.rz-stat strong { display: block; font-family: "Fraunces", serif; font-size: 1.8rem; color: var(--rz-lavender); }
+.rz-stat span { color: var(--rz-text-muted); font-size: .85rem; }
+.rz-about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.rz-about-grid .rz-glass h3 { font-size: 1.05rem; }
+.rz-about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.rz-about-list { margin: 6px 0 0; padding-left: 18px; color: var(--rz-text-soft); }
+.rz-about-list li { margin-bottom: 6px; }
+.rz-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.rz-about-foot { color: var(--rz-text-muted); text-align: center; font-size: .88rem; margin: 18px 0 6px; }
+
+@media (max-width: 900px) {
+    .rz-tips, .rz-about-grid { grid-template-columns: 1fr 1fr; }
+    .rz-about-hero, .rz-about-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .rz-tips, .rz-about-grid { grid-template-columns: 1fr; }
+    .rz-letter { padding: 28px 22px; font-size: 14px; }
+    .rz-about-hero { padding: 22px 18px; }
+}
+
+/* Small fixes shared by the new pages */
+.rz-page-title em { padding-right: .14em; }
+.rz-ai-future .rz-soon-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #FBCFE8; background: rgba(240, 171, 252, .12); border: 1px solid rgba(240, 171, 252, .35);
+    padding: 2px 9px; border-radius: 999px; vertical-align: 1px;
+}

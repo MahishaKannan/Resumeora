@@ -1,0 +1,101 @@
+/* =========================================================
+   BASE: page background, fonts, headings, page reveal.
+   ========================================================= */
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Animated midnight background ---------- */
+.stApp {
+    background:
+        radial-gradient(ellipse 60% 50% at 15% 10%, rgba(139, 92, 246, 0.22), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(236, 72, 153, 0.12), transparent 60%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(91, 33, 182, 0.25), transparent 65%),
+        linear-gradient(160deg, #0B0616 0%, #140A26 45%, #1A0B2E 75%, #0B0616 100%);
+    background-size: 160% 160%, 160% 160%, 140% 140%, 100% 100%;
+    animation: rz-drift 24s ease-in-out infinite alternate;
+    color: var(--rz-ivory);
+    font-family: var(--rz-font-body);
+}
+
+@keyframes rz-drift {
+    0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+    100% { background-position: 30% 20%, 70% 30%, 40% 80%, 0 0; }
+}
+
+/* Fine grain texture so the background feels like paper, not a flat screen */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Top bar: transparent instead of a white strip */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* ---------- Typography ---------- */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button {
+    font-family: var(--rz-font-body);
+}
+
+.stMain h1, .stMain h2, .stMain h3 {
+    font-family: var(--rz-font-display);
+    color: var(--rz-ivory);
+    letter-spacing: -0.01em;
+}
+
+.stMain h1 { font-weight: 600; }
+.stMain h2, .stMain h3 { font-weight: 600; }
+
+/* Material icons must keep their own font */
+[data-testid="stIconMaterial"], .material-symbols-rounded {
+    font-family: "Material Symbols Rounded" !important;
+}
+
+/* ---------- Page reveal: content fades and slides up ---------- */
+.stMain [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div {
+    animation: rz-rise 600ms var(--rz-ease) both;
+}
+.stMain [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div:nth-child(2) { animation-delay: 60ms; }
+.stMain [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div:nth-child(3) { animation-delay: 120ms; }
+.stMain [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div:nth-child(4) { animation-delay: 180ms; }
+.stMain [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"] > div:nth-child(n+5) { animation-delay: 240ms; }
+
+@keyframes rz-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rz-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+@keyframes rz-shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+@keyframes rz-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rz-pulse {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+}
+
+/* ---------- Accessibility: respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
